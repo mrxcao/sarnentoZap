@@ -29,7 +29,11 @@ Stack: Node.js, Baileys (`@whiskeysockets/baileys`), MongoDB, API da Claude, rod
    - `eventos`: registros da agenda (ver schema abaixo).
    - `mensagens`: texto original das mensagens, com retenção configurável. Usado para auditoria e para o papel 2.
    - `arquivos`: metadados e texto extraído de cada arquivo, com referência ao caminho em disco.
-6. **Consulta** (`src/qa/`): ativada por menção ao bot ou pelo prefixo `!ask`.
+6. **Consulta** (`src/qa/`): ativada quando alguém:
+   - responde a uma mensagem do bot;
+   - menciona o bot pelo nome (`BOT_NAME`, ex.: "Cachorro, quando é a consulta?"), no texto ou com @menção; ou
+   - usa o prefixo `!ask`.
+   O nome é reconhecido sem diferenciar maiúsculas e minúsculas, e só como palavra inteira. Assim, "Cachorro" ativa o bot, mas "cachorrinho" não.
    - Perguntas sobre datas e compromissos: consulta direta em `eventos`, sem enviar histórico à API. A resposta sai do banco.
    - Perguntas sobre conteúdo de arquivos: busca nos textos extraídos (índice de texto do MongoDB) e envio só dos trechos relevantes à API da Claude. A resposta cita remetente, data e arquivo de origem.
 7. **Deploy**: o bot roda direto no VPS com Node.js, sem Docker, gerenciado pelo PM2 para reiniciar em caso de queda. O MongoDB em outro servidor. A conexão é feita pela `MONGODB_URI` no `.env`.
@@ -102,6 +106,7 @@ MONGODB_URI=             # ex.: mongodb://usuario:senha@localhost:27017/?authSou
 MONGODB_DB=familia_bot
 GROUP_IDS=               # ids dos grupos monitorados, separados por vírgula
 TRIGGER_PREFIX=!ask
+BOT_NAME=Cachorro        # nome que ativa o bot quando mencionado
 RETENTION_DAYS=90        # aplica a mensagens e arquivos, não a eventos
 MAX_FILE_MB=16           # arquivos acima disso são recusados e registrados
 DATA_DIR=./data
