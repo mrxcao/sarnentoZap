@@ -41,7 +41,7 @@
 | ⬜ Extração de arquivos (PDF, DOCX, planilhas, OCR, áudio) | Pendente |
 | ⬜ Extração de eventos pela API da Claude | Pendente |
 | ⬜ Integração com Google Calendar | Pendente, aguarda confirmação do responsável |
-| ⬜ Consultas (menção pelo nome ou `!ask`) | Pendente |
+| ⬜ Consultas (@menção ou `!ask`) | Pendente |
 | ⬜ Job diário de retenção | Pendente |
 | ⬜ Deploy no VPS com PM2 | Pendente |
 
@@ -88,7 +88,6 @@ Ficam no `.env`, na raiz do projeto. **Nunca commitar esse arquivo.**
 | `MONGODB_URI` | ✅ | — | Conexão com o MongoDB |
 | `MONGODB_DB` | ❌ | `familia_bot` | Nome do banco |
 | `GROUP_IDS` | ✅ | — | Ids dos grupos monitorados, separados por vírgula |
-| `BOT_NAME` | ❌ | `Cachorro` | Nome que ativa o bot quando mencionado no grupo |
 | `TRIGGER_PREFIX` | ❌ | `!ask` | Prefixo alternativo para perguntas ao bot |
 | `RETENTION_DAYS` | ❌ | `90` | Dias de retenção de mensagens e arquivos (não se aplica a eventos) |
 | `MAX_FILE_MB` | ❌ | `16` | Tamanho máximo de arquivo aceito |
