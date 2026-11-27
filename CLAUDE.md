@@ -16,7 +16,7 @@ Stack: Node.js, Baileys (`@whiskeysockets/baileys`), MongoDB, API da Claude, rod
 2. **Ingestão** (`src/ingest/`): escuta `messages.upsert` e grava a mensagem (grupo, remetente, timestamp, tipo, texto). Mídia é baixada com `downloadMediaMessage`, salva em disco com hash SHA-256 e referenciada no MongoDB.
 3. **Extração de eventos** (`src/events/`): para cada mensagem de texto, envia só o texto à API da Claude com instrução para devolver JSON:
    - Sem evento: nada é gravado.
-   - Evento novo: cria documento em `eventos` com `status: "agendado"`.
+   - Evento novo: cria documento em `eventos` com `status: "agendado"` e registra o mesmo evento no Google Calendar.
    - Atualização ("fui ao dermato hoje", "a prova foi cancelada"): altera `status` e `atualizadoEm` do evento correspondente.
    - Ambiguidade (data sem ano, pessoa não identificada): gravar com campo `revisar: true` e perguntar no grupo, sem inventar dados.
 4. **Extração de arquivos** (`src/extract/`): converte arquivos em texto quando o papel 2 for ativado:
@@ -90,6 +90,7 @@ data/         credenciais, arquivos e dados locais (fora do git)
 - A retenção de `eventos` é indefinida, por pedido do responsável. A retenção de `mensagens` e `arquivos` é configurável (`RETENTION_DAYS`) e apagada por job diário.
 - Mensagens com texto de saúde também passam pela API da Claude na extração. Registrar essa decisão e avaliar um modelo local se o incômodo aumentar.
 - Antes de qualquer mudança que aumente a coleta de dados (novos tipos de mídia, novos grupos), confirmar com o responsável.
+- Google Calendar: eventos identificados também são enviados ao Google Calendar, incluindo consultas médicas. Isso leva dados de saúde a um serviço de terceiros (Google), além da API da Claude. Registrar essa decisão e confirmar com o responsável antes de ativar a integração.
 
 ## Variáveis de ambiente
 
