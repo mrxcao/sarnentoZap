@@ -65,6 +65,9 @@ web_modules/
 # Yarn Integrity file
 .yarn-integrity
 
+# Dados locais do bot (credenciais, arquivos baixados): nunca versionar
+data/
+
 # dotenv environment variable files
 .env
 .env.*

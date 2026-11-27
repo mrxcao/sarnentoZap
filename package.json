@@ -1,0 +1,31 @@
+{
+  "name": "sarnentozap",
+  "version": "0.1.0",
+  "description": "Bot de WhatsApp para o grupo de família: agenda de compromissos e consulta de arquivos.",
+  "private": true,
+  "license": "UNLICENSED",
+  "main": "src/index.js",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "node --env-file-if-exists=.env src/index.js",
+    "start": "node src/index.js",
+    "test": "node --test",
+    "list-groups": "node scripts/list-groups.js",
+    "pm2:start": "pm2 start ecosystem.config.js",
+    "pm2:restart": "pm2 restart sarnentozap",
+    "pm2:logs": "pm2 logs sarnentozap"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.14.0",
+    "@whiskeysockets/baileys": "^7.0.0-rc14",
+    "dotenv": "^18.0.10",
+    "mammoth": "^1.13.0",
+    "mongodb": "^7.9.1",
+    "pdf-parse": "^2.4.5",
+    "qrcode-terminal": "^0.12.0",
+    "xlsx": "^0.18.5"
+  }
+}
